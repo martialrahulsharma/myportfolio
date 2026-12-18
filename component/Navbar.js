@@ -42,7 +42,7 @@ useEffect(() => {
           <a className="hover:cursor-pointer" onClick={()=>{setIsOpen(false); scrollToMyProjects();}}>PROJECTS</a>
           <a className="hover:cursor-pointer" onClick={()=>{setIsOpen(false); scrollToContact();}}>CONTACT</a>
           <div className="inline-flex items-center gap-2">
-  <a href="/CV/Rahul_Resume.pdf" download={true} className="inline-block">RESUME</a>
+  <a href="/CV/Rahul_Resume_Dec_2026.pdf" download={true} className="inline-block">RESUME</a>
   <MdOutlineFileDownload size={22} />
 </div>
 

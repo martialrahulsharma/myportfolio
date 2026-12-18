@@ -1,4 +1,4 @@
-import React, {forwardRef} from "react";
+import React, { forwardRef } from "react";
 import { IoIosArrowBack } from "react-icons/io";
 import { IoIosArrowForward } from "react-icons/io";
 import FadeUpOnScroll from "./hooks/FadeUpOnScroll";
@@ -7,25 +7,44 @@ import ProjectsCard from "./ProjectsCard";
 const MyProjects = forwardRef((props, ref) => {
   const projectsData = {
     project1: {
-      url: "https://sunshinenobleschool.com",
-      img: "/project/SSNS.png",
-      projectName: "School Project",
-      projectDescription: `I developed a clean, responsive website for Sun Shine Noble School,
-            This project helped the school establish a professional online
-            presence and improved accessibility for local families exploring
-            admission options.`,
+      url: "https://cves.in",
+      img: "/project/cves.png", // TODO: add a screenshot at public/project/cves.png
+      projectName: "School Management System",
+      projectDescription: `A complete school management system for 15 teachers and classes from PG to 8th. It has admin and teacher logins, admin-controlled attendance, and a full fee management module with fee structure, dues, receipts, concessions, and audit logs. I also migrated the data of 500 students.`,
       projectIcons: [
-        "/icons/html-5.svg",
-        "/icons/CSS3.svg",
-        "/icons/JavaScript.svg",
         "/icons/React.svg",
         "/icons/TailwindCss.svg",
-        "/icons/google-maps.png",
         "/icons/Firebase.svg",
-        "/icons/cashless-payment.png",
+        // "/icons/TypeScript.svg", // add after placing the icon in public/icons
       ],
     },
     project2: {
+      url: "", // client project, no public link
+      img: "/project/logistics.png", // TODO: add a screenshot at public/project/logistics.png (hide client name)
+      projectName: "Logistics and Supply Chain Management Platform",
+      projectDescription: `An end-to-end logistics and export management platform with 7 modules, used by multiple clients. It includes role-based access control, admin and staff logins, an audit log system, and transport and inventory modules, with optimized Firestore queries and a hardened backend using middleware, Redis caching, and rate limiting.`,
+      projectIcons: [
+        "/icons/React.svg",
+        "/icons/TailwindCss.svg",
+        "/icons/Node.js.svg",
+        "/icons/Express.svg",
+        "/icons/Firebase.svg",
+        // "/icons/TypeScript.svg",
+        // "/icons/Redis.svg",
+      ],
+    },
+    project3: {
+      url: "", // client project, no public link
+      img: "/project/travel-admin.png", // TODO: add a screenshot at public/project/travel-admin.png (hide client name)
+      projectName: "Travel and Hospitality Admin Dashboard",
+      projectDescription: `An admin panel for a travel and hospitality platform. I built a reusable, strictly typed form component library, complex multi-tab forms, availability calendars, and an image upload pipeline with concurrency control and retry logic.`,
+      projectIcons: [
+        "/icons/React.svg",
+        "/icons/TailwindCss.svg",
+        // "/icons/TypeScript.svg",
+      ],
+    },
+    project4: {
       url: "https://myvartaapp.web.app",
       img: "/project/vartaApp.png",
       projectName: "Real Time Chat Application",
@@ -40,7 +59,7 @@ const MyProjects = forwardRef((props, ref) => {
         "/icons/Firebase.svg",
       ],
     },
-    project3: {
+    project5: {
       url: "https://martialrahulsharma.github.io/mytodolist/",
       img: "/project/todoApp.png",
       projectName: "My First Todo App",
@@ -53,7 +72,7 @@ const MyProjects = forwardRef((props, ref) => {
         "/icons/Vite.js.svg",
       ],
     },
-    project4: {
+    project6: {
       url: "https://martialrahulsharma.github.io/Tiles-App/",
       img: "/project/tilesApp.png",
       projectName: "Tiles Measurement App",
@@ -90,11 +109,13 @@ const MyProjects = forwardRef((props, ref) => {
         </div>
       </FadeUpOnScroll>
       <div className="flex flex-col mt-10">
-        <div className="flex flex-wrap box-border"> 
+        <div className="flex flex-wrap box-border">
           {Object.entries(projectsData).map(([key, project]) => (
-            <div className="flex flex-col md:flex-wrap lg:w-[32%] m-2 rounded-2xl overflow-hidden border">
+            <div
+              key={key}
+              className="flex flex-col md:flex-wrap lg:w-[32%] m-2 rounded-2xl overflow-hidden border"
+            >
               <ProjectsCard
-                key={key}
                 projectUrl={project.url}
                 projectImage={project.img}
                 projectName={project.projectName}
